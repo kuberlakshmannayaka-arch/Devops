@@ -1,5 +1,5 @@
 ============================================
-Exp - 4 -> Terraform
+Exp - 4 -> Terraform(1)
 ============================================
 main.tf
 
@@ -47,11 +47,11 @@ resource "docker_container" "webserver" {
 9. terraform show
 10. terraform destroy 
 ============================================
-Exp - 5 -> Kubernetes
+Exp - 5 -> Kubernetes(2)
 ============================================
 git clone https://github.com/kuberlakshmannayaka-arch/Exp5-Kubernetes.git
 ============================================
-Exp - 6 -> Selenium
+Exp - 6 -> Selenium(3)
 ============================================
 public class Selenium {
 
@@ -103,11 +103,11 @@ public class Selenium {
 }
 
 ============================================
-Exp - 7 -> Webhook
+Exp - 7 -> Webhook(4)
 ============================================
 git clone https://github.com/kuberlakshmannayaka-arch/Exp7-Webhook.git
 ============================================
-Exp - 8 -> Postman
+Exp - 8 -> Postman(5)
 ============================================
 Open Docker Desktop:
 docker pull anilkumarbh/abh-json:1.0
@@ -165,8 +165,8 @@ pm.test("Status 200", () => pm.response.to.have.status(200));
 GET http://localhost:4000/posts/2
 Tests:
 pm.test("Status 404", () => pm.response.to.have.status(404));
-============================================
-Exp - 10 -> Automated Docker Image Lifecycle
-============================================
+=====================================================
+Exp - 10 -> Automated Docker Image Lifecycle(6)
+=====================================================
 git clone https://github.com/kuberlakshmannayaka-arch/Exp10-AutomatedDockerImage.git
 Docker command : docker run -d -p 5000:5000 --restart=always --name local-registry registry:2
