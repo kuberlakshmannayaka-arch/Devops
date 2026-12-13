@@ -109,3 +109,7 @@ pm.test("Status 200", () => pm.response.to.have.status(200));
 GET http://localhost:4000/posts/2
 Tests:
 pm.test("Status 404", () => pm.response.to.have.status(404));
+============================================
+Exp - 10 -> Automated Docker Image Lifecycle
+============================================
+git clone https://github.com/kuberlakshmannayaka-arch/Exp10-AutomatedDockerImage.git
