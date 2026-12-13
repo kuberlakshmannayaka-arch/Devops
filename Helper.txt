@@ -1,5 +1,5 @@
 ============================================
-Terraform
+Exp - 4 -> Terraform
 ============================================
 main.tf
 
@@ -47,7 +47,7 @@ resource "docker_container" "webserver" {
 9. terraform show
 10. terraform destroy 
 ============================================
-Postman
+Exp - 8 -> Postman
 ============================================
 Open Docker Desktop:
 docker pull anilkumarbh/abh-json:1.0
