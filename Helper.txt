@@ -1,0 +1,107 @@
+============================================
+Terraform
+============================================
+main.tf
+
+terraform {
+  required_providers {
+    docker = {
+      source  = "kreuzwerker/docker"
+      version = "~> 4.2.0"
+    }
+  }
+}
+
+provider "docker" {
+  host = "npipe:////.//pipe//docker_engine"
+}
+
+# Step 1: Download the Nginx image
+resource "docker_image" "nginx" {
+  name         = "nginx:latest"
+  keep_locally = true
+}
+
+# Step 2: Create an Nginx container
+resource "docker_container" "webserver" {
+  name  = "terraform-nginx"
+  image = docker_image.nginx.image_id
+
+  ports {
+    internal = 80
+    external = 8090
+  }
+}
+
+//docker desktop should be running
+//Commands to be run in the terminal
+1. terraform init
+2. terraform fmt
+3. terraform validate
+4. terraform plan
+5. terraform apply
+//run localhost in docker
+6. terraform plan
+7. terraform apply
+8. terraform state list
+9. terraform show
+10. terraform destroy 
+============================================
+Postman
+============================================
+Open Docker Desktop:
+docker pull anilkumarbh/abh-json:1.0
+docker images
+docker rm -f devops-api
+docker run -d --name devops-api -p 4000:3000 anilkumarbh/abh-json:1.0
+docker ps
+
+Open Postman:
+1. POST: create a post
+POST http://localhost:4000/posts
+Body:
+{
+"title": "DevOps Lab Exam",
+"body": "Testing POST via Docker",
+"userId": 1
+}
+
+Tests:
+pm.test("Status 201", () => pm.response.to.have.status(201));
+pm.test("Check Title", () =>
+pm.expect(pm.response.json().title).to.eql("DevOps Lab Exam"));
+
+2. GET: all posts
+GET http://localhost:4000/posts
+Tests:
+pm.test("Status 200", () => pm.response.to.have.status(200));
+
+3. GET: one post by id
+GET http://localhost:4000/posts/2
+Tests:
+pm.test("Status 200", () => pm.response.to.have.status(200));
+pm.test("Check Title", () =>
+pm.expect(pm.response.json().title).to.eql("DevOps Lab Exam"));
+
+4. PUT: update the post
+PUT http://localhost:4000/posts/2
+Body:
+{
+"title": "Updated Local Post",
+"body": "Updated via PUT",
+"userId": 1
+}
+Tests:
+pm.test("Status 200", () => pm.response.to.have.status(200));
+pm.test("Check Update", () =>
+pm.expect(pm.response.json().title).to.eql("Updated Local Post"));
+
+5. DELETE: remove the post
+DELETE http://localhost:4000/posts/2
+Tests:
+pm.test("Status 200", () => pm.response.to.have.status(200));
+
+6. GET after delete: negative test
+GET http://localhost:4000/posts/2
+Tests:
+pm.test("Status 404", () => pm.response.to.have.status(404));
