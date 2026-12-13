@@ -47,6 +47,10 @@ resource "docker_container" "webserver" {
 9. terraform show
 10. terraform destroy 
 ============================================
+Exp - 5 -> Kubernetes
+============================================
+git clone https://github.com/kuberlakshmannayaka-arch/Exp5-Kubernetes.git
+============================================
 Exp - 6 -> Selenium
 ============================================
 public class Selenium {
