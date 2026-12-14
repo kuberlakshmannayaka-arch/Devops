@@ -81,6 +81,7 @@ public class Selenium {
                 "//button[@type='submit' and normalize-space()='Sign In']"))
                 .click();
 
+            Thread.sleep(3000);
             // Wait for successful navigation
             wait.until(ExpectedConditions.titleIs(expectedTitle));
 
